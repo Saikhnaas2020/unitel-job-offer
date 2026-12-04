@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юнител Группт ажиллах урилга</title>
+<meta name="description" content="ICPC 2026 финалистад — ажлын санал">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050806; --green:#3ddc4a; --green-2:#8dff6a; --deep:#0b3d17;
+    --text:#ffffff; --muted:rgba(255,255,255,.62); --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:Montserrat,system-ui,sans-serif; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* Faint Unitel Group theme image */
+  .theme-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:url("assets/unitel-group-bg.png") center top/min(1100px,140vw) auto no-repeat;
+    opacity:.13;filter:saturate(.8);
+    mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
+    -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+  /* Ambient green glow */
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .glow::before{
+    content:"";position:absolute;width:120vmax;height:60vmax;left:-20vmax;bottom:-28vmax;
+    background:radial-gradient(ellipse at center,rgba(61,220,74,.55),rgba(61,220,74,.12) 40%,transparent 65%);
+    filter:blur(30px);transform:rotate(-14deg);animation:drift 12s ease-in-out infinite alternate;
+  }
+  .glow::after{
+    content:"";position:absolute;width:70vmax;height:70vmax;right:-25vmax;top:-30vmax;
+    background:radial-gradient(circle,rgba(141,255,106,.16),transparent 60%);
+  }
+  @keyframes drift{to{transform:rotate(-8deg) translateY(-4vmax)}}
+  .rays{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+    background:repeating-linear-gradient(105deg,transparent 0 46px,rgba(141,255,106,.05) 46px 48px);
+    mask-image:linear-gradient(to top,#000,transparent 70%);-webkit-mask-image:linear-gradient(to top,#000,transparent 70%)}
+
+  /* ---------- Intro (envelope) ---------- */
+  .intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;
+    background:radial-gradient(circle at 50% 60%,#0d2412,#030504 70%);transition:opacity .8s,visibility .8s}
+  .intro.hide{opacity:0;visibility:hidden}
+  .intro-inner{text-align:center;max-width:420px}
+  .seal{width:120px;height:120px;margin:0 auto 28px;border-radius:32px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--green-2),var(--green) 55%,#15901f);
+    box-shadow:0 0 0 10px rgba(61,220,74,.08),0 0 80px rgba(61,220,74,.55);
+    animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{50%{transform:scale(1.05);box-shadow:0 0 0 18px rgba(61,220,74,.05),0 0 110px rgba(61,220,74,.7)}}
+  .intro h1{font-size:15px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .intro .to{font-size:clamp(24px,6vw,32px);font-weight:700;margin-bottom:30px}
+  .btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;
+    padding:16px 30px;border-radius:999px;color:#04210a;
+    background:linear-gradient(90deg,var(--green-2),var(--green));
+    box-shadow:0 10px 40px rgba(61,220,74,.35);transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(61,220,74,.5)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+
+  /* ---------- Main ---------- */
+  main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(36px,7vw,72px)}
+  .logo-img{height:clamp(30px,5vw,40px);width:auto;display:block}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.04em}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--green);display:grid;place-items:center}
+  .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:right}
+
+  .hero{display:grid;grid-template-columns:1fr;max-width:760px;gap:40px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--green-2);padding:8px 14px;border:1px solid rgba(141,255,106,.3);
+    border-radius:999px;background:rgba(61,220,74,.08);margin-bottom:22px}
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green-2);box-shadow:0 0 10px var(--green-2)}
+  .title{font-weight:400;font-size:clamp(34px,6.4vw,64px);line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
+  .title b{font-weight:800}
+  .slogan{margin-top:14px;font-size:clamp(15px,2vw,19px);color:var(--green-2);font-weight:500}
+  .greet{margin-top:28px;font-size:16px;line-height:1.75;color:rgba(255,255,255,.82);max-width:560px}
+  .greet strong{color:#fff}
+  .greet p+p{margin-top:14px}
+  .greet .sign{margin-top:22px;font-size:18px;font-weight:700;letter-spacing:.02em;
+    background:linear-gradient(90deg,#fff,var(--green-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .card .final{font-size:clamp(26px,4.6vw,44px);font-weight:800;letter-spacing:-.01em;line-height:1.05;
+    background:linear-gradient(90deg,#fff,var(--green-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* 3D emblem */
+  .emblem{position:relative;aspect-ratio:1;max-width:380px;justify-self:center;width:100%}
+  .ring{position:absolute;inset:8% 0 8% 22%;border-radius:50%;
+    background:conic-gradient(from 200deg,#0a1f0d,var(--green) 30%,var(--green-2) 45%,#0e3d15 70%,#0a1f0d);
+    -webkit-mask:radial-gradient(circle,transparent 42%,#000 43%);mask:radial-gradient(circle,transparent 42%,#000 43%);
+    filter:drop-shadow(0 0 40px rgba(61,220,74,.45));animation:spin 16s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hex{position:absolute;left:4%;top:24%;width:52%;aspect-ratio:1;
+    clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);
+    background:linear-gradient(150deg,var(--green-2),var(--green) 45%,#137a1c);
+    display:grid;place-items:center;font-weight:800;font-size:clamp(34px,6vw,54px);color:#fff;
+    text-shadow:0 2px 0 rgba(0,0,0,.15);animation:float 5s ease-in-out infinite;
+    box-shadow:inset 0 0 40px rgba(255,255,255,.25)}
+  @keyframes float{50%{transform:translateY(-12px) rotate(-3deg)}}
+
+  /* Prize card */
+  .card{margin-top:clamp(40px,7vw,70px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;
+    padding:clamp(22px,4vw,36px);border-radius:28px;border:1px solid var(--line);
+    background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(14px)}
+  .card small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .card .olymp{font-size:clamp(15px,2.2vw,19px);font-weight:600;line-height:1.4}
+  .card .place{text-align:right}
+  .card .place span{font-size:clamp(16px,2.4vw,22px);color:var(--green-2);font-weight:600}
+  .card .amount{font-size:clamp(36px,7vw,66px);font-weight:800;letter-spacing:-.02em;line-height:1;
+    background:linear-gradient(90deg,#fff,var(--green-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Offer details */
+  .details{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .d{padding:22px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .d .k{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .d .v{font-size:16px;font-weight:600;line-height:1.45}
+
+  .actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .note{font-size:13px;color:var(--muted)}
+  .accepted{display:none;margin-top:36px;padding:24px;border-radius:20px;
+    background:rgba(61,220,74,.1);border:1px solid rgba(141,255,106,.35);font-size:16px;line-height:1.6}
+  .accepted.show{display:block;animation:rise .6s ease}
+  footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(24px)}
+  .go .reveal{animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .go .r2{animation-delay:.15s}.go .r3{animation-delay:.3s}.go .r4{animation-delay:.45s}.go .r5{animation-delay:.6s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  canvas#confetti{position:fixed;inset:0;z-index:30;pointer-events:none}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr}
+    .emblem{max-width:240px;order:-1}
+    .card{grid-template-columns:1fr}
+    .card .place{text-align:left}
+    .details{grid-template-columns:1fr}
+    .tag{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="theme-bg"></div><div class="glow"></div><div class="rays"></div>
+<canvas id="confetti"></canvas>
+
+<!-- Intro screen -->
+<section class="intro" id="intro">
+  <div class="intro-inner">
+    <div class="seal">
+      <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#04210a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    </div>
+    <h1>You've got an invitation</h1>
+    <p class="to"><span data-f="name"></span></p>
+    <button class="btn" id="open">Open invitation</button>
+  </div>
+</section>
+
+<main id="main">
+  <header class="reveal">
+    <img class="logo-img" src="assets/unitel-logo.png" alt="Unitel">
+    <div class="tag">Digital Job Offer · <span data-f="year"></span></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow reveal"><i></i>Баяр хүргэе, <span data-f="first"></span>!</div>
+      <h2 class="title reveal r2">Юнител группт<br><b>ажиллах урилга</b></h2>
+      <p class="slogan reveal r2">Innovation starts with you</p>
+      <div class="greet reveal r3">
+        <p>Эрхэм <strong data-f="name"></strong> танаа,</p>
+        <p><strong data-f="olymp"></strong>ын финалд шалгарсан бахдам амжилтад тань Юнител Группийн хамт олны өмнөөс баяр хүргэе!</p>
+        <p>Таны авьяас чадвар, мэдлэгийг өндрөөр үнэлж, технологийн ирээдүйг хамтдаа бүтээх багтаа урьж байна.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="actions reveal r5" id="actions">
+    <button class="btn" id="accept">Accept offer</button>
+    <span class="note">Асуух зүйл гарвал Хүний нөөцийн багтай холбогдоорой.</span>
+  </div>
+  <div class="accepted" id="accepted">
+    🎉 Баярлалаа, <strong data-f="first"></strong>! Таны хариуг хүлээн авлаа.
+    Хүний нөөцийн баг тантай удахгүй холбогдож дараагийн алхмыг танилцуулна.
+  </div>
+
+  <footer>
+    <span>© <span data-f="year"></span> Unitel Group</span>
+    <span>Your talent. Our future.</span>
+  </footer>
+</main>
+
+<script>
+  // Personalise via URL: ?name=Бат-Эрдэнэ Болд&place=II&prize=1200000&role=...&type=...&deadline=...
+  const q = new URLSearchParams(location.search);
+  const name = q.get('name') || 'М.Наранбат';
+  const prizeRaw = (q.get('prize') || '1200000').replace(/\D/g,'');
+  const data = {
+    name,
+    first: q.get('first') || name.trim().split(/\s+/).pop().replace(/^[^.]{1,3}\./, ''),
+    place: q.get('place') || 'II',
+    prize: Number(prizeRaw || 0).toLocaleString('en-US'),
+    olymp: q.get('olymp') || 'Олон улсын програмчлалын ICPC 2026 олимпиад',
+    role: q.get('role') || 'Сүлжээний инженер (дадлагажигч)',
+    type: q.get('type') || 'Бүтэн цагийн / дадлагаас эхлэх',
+    deadline: q.get('deadline') || '2026.12.31',
+    year: '2026'
+  };
+  document.querySelectorAll('[data-f]').forEach(el => { el.textContent = data[el.dataset.f] ?? ''; });
+  document.title = `${data.first} — Юнител Группт ажиллах урилга`;
+
+  const intro = document.getElementById('intro');
+  const main = document.getElementById('main');
+  document.getElementById('open').addEventListener('click', () => {
+    intro.classList.add('hide');
+    main.classList.add('go');
+    setTimeout(() => confetti(160), 350);
+  });
+
+  const showAccepted = () => {
+    document.getElementById('actions').style.display = 'none';
+    document.getElementById('accepted').classList.add('show');
+  };
+  document.getElementById('accept').addEventListener('click', () => {
+    showAccepted(); confetti(220);
+  });
+
+  // Lightweight confetti
+  const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
+  let parts = [], raf = null;
+  const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
+  size(); addEventListener('resize', size);
+  function confetti(n){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cols = ['#3ddc4a','#8dff6a','#ffffff','#1fa52b','#d9ffcf'];
+    for (let i=0;i<n;i++) parts.push({
+      x: cv.width/2 + (Math.random()-.5)*cv.width*.3, y: cv.height*.45,
+      vx:(Math.random()-.5)*22*devicePixelRatio, vy:(-Math.random()*20-6)*devicePixelRatio,
+      w:(6+Math.random()*7)*devicePixelRatio, h:(3+Math.random()*4)*devicePixelRatio,
+      r:Math.random()*6, vr:(Math.random()-.5)*.4, c:cols[i%cols.length], life:0
+    });
+    if (!raf) tick();
+  }
+  function tick(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(p=>{p.vy+=.55*devicePixelRatio;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();});
+    parts = parts.filter(p=>p.y<cv.height+40 && p.life<400);
+    raf = parts.length ? requestAnimationFrame(tick) : (cx.clearRect(0,0,cv.width,cv.height), null);
+  }
+</script>
+</body>
+</html>
