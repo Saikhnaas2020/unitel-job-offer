@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Урилгын линк үүсгэх</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#050806;--green:#3ddc4a;--green-2:#8dff6a;--text:#fff;--muted:rgba(255,255,255,.62);--line:rgba(255,255,255,.14)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+  h1{font-size:26px;font-weight:700;margin-bottom:6px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:28px;line-height:1.6}
+  .tabs{display:flex;gap:8px;margin-bottom:20px}
+  .tab{appearance:none;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:10px 18px;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--text)}
+  .tab.on{background:rgba(61,220,74,.12);border-color:rgba(141,255,106,.4);color:var(--green-2)}
+  .panel{display:none;padding:24px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .panel.on{display:block}
+  label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+  label:first-child{margin-top:0}
+  input,textarea{width:100%;font:inherit;font-size:15px;color:var(--text);background:rgba(0,0,0,.35);
+    border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+  input:focus,textarea:focus{border-color:var(--green)}
+  textarea{min-height:150px;resize:vertical;line-height:1.6}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .out{margin-top:20px;padding:14px;border-radius:12px;background:rgba(61,220,74,.08);border:1px solid rgba(141,255,106,.3);
+    font-size:13px;word-break:break-all;line-height:1.5}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;
+    color:#04210a;background:linear-gradient(90deg,var(--green-2),var(--green));text-decoration:none;display:inline-block}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;margin-top:20px;font-size:13px}
+  td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+  td.n{font-weight:600;white-space:nowrap}
+  td.l{word-break:break-all;color:var(--muted)}
+  td.c{white-space:nowrap;text-align:right}
+  .mini{appearance:none;font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:6px 12px;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--text)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Урилгын линк үүсгэх</h1>
+  <p class="sub">Хүн бүрийн нэрээр тусдаа линк үүсгээд илгээнэ. Линкийг нээхэд урилга тухайн хүний нэрээр гарна.</p>
+
+  <div class="tabs">
+    <button class="tab on" data-t="one">Нэг хүн</button>
+    <button class="tab" data-t="many">Олон хүн</button>
+  </div>
+
+  <section class="panel on" id="one">
+    <label for="name">Бүтэн нэр</label>
+    <input id="name" placeholder="Жишээ: Б.Бат-Эрдэнэ" autocomplete="off">
+    <label for="first">Дуудах нэр (заавал биш)</label>
+    <input id="first" placeholder="Хоосон бол нэрнээс автоматаар авна" autocomplete="off">
+    <label for="olymp">Олимпиад</label>
+    <input id="olymp" autocomplete="off">
+    <div class="out" id="out">Нэрээ оруулна уу.</div>
+    <div class="row">
+      <button class="btn" id="copy">Линк хуулах</button>
+      <a class="btn ghost" id="preview" target="_blank" rel="noopener">Урьдчилан харах</a>
+    </div>
+  </section>
+
+  <section class="panel" id="many">
+    <label for="list">Нэрс — мөр бүрт нэг хүн</label>
+    <textarea id="list" placeholder="Б.Бат-Эрдэнэ&#10;Д.Сараа&#10;Г.Тэмүүлэн"></textarea>
+    <p class="hint">Олимпиадын нэр «Нэг хүн» хэсэгт бичсэнээр бүгдэд нь орно.</p>
+    <div class="row">
+      <button class="btn" id="copyAll">Бүгдийг хуулах</button>
+    </div>
+    <table id="table"></table>
+  </section>
+</main>
+
+<script>
+  const DEFAULT_OLYMP = 'Олон улсын програмчлалын ICPC 2026 олимпиад';
+  const base = new URL('./', location.href).href;
+  const $ = id => document.getElementById(id);
+  $('olymp').value = DEFAULT_OLYMP;
+
+  function linkFor(name, first, olymp){
+    const p = new URLSearchParams();
+    p.set('name', name.trim());
+    if (first && first.trim()) p.set('first', first.trim());
+    if (olymp && olymp.trim() && olymp.trim() !== DEFAULT_OLYMP) p.set('olymp', olymp.trim());
+    return base + '?' + p.toString();
+  }
+
+  async function copy(text, btn){
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    const old = btn.textContent; btn.textContent = 'Хуулагдлаа ✓'; setTimeout(() => btn.textContent = old, 1400);
+  }
+
+  function updateOne(){
+    const name = $('name').value.trim();
+    if (!name){ $('out').textContent = 'Нэрээ оруулна уу.'; $('preview').removeAttribute('href'); return; }
+    const url = linkFor(name, $('first').value, $('olymp').value);
+    $('out').textContent = url; $('preview').href = url;
+  }
+  ['name','first','olymp'].forEach(id => $(id).addEventListener('input', () => { updateOne(); updateMany(); }));
+  $('copy').addEventListener('click', e => { if ($('name').value.trim()) copy($('out').textContent, e.target); });
+
+  let rows = [];
+  function updateMany(){
+    rows = $('list').value.split('\n').map(s => s.trim()).filter(Boolean)
+      .map(n => ({ name: n, url: linkFor(n, '', $('olymp').value) }));
+    const tb = $('table'); tb.innerHTML = '';
+    rows.forEach(r => {
+      const tr = tb.insertRow();
+      tr.insertCell().textContent = r.name; tr.cells[0].className = 'n';
+      tr.insertCell().textContent = r.url; tr.cells[1].className = 'l';
+      const c = tr.insertCell(); c.className = 'c';
+      const b = document.createElement('button'); b.className = 'mini'; b.textContent = 'Хуулах';
+      b.addEventListener('click', () => copy(r.url, b)); c.append(b);
+    });
+  }
+  $('list').addEventListener('input', updateMany);
+  $('copyAll').addEventListener('click', e => { if (rows.length) copy(rows.map(r => r.name + '\t' + r.url).join('\n'), e.target); });
+
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab,.panel').forEach(x => x.classList.remove('on'));
+    t.classList.add('on'); $(t.dataset.t).classList.add('on');
+  }));
+</script>
+</body>
+</html>
